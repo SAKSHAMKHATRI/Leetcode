@@ -1,3 +1,4 @@
+// unmatched opening brackets ki count se directly answer calculate kar sakte hain.
 class Solution {
     public int minSwaps(String s) {
         int count=0;
