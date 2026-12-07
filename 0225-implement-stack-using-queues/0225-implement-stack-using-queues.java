@@ -1,14 +1,13 @@
 class MyStack {
     Queue<Integer>q = new LinkedList<>();
-
-    public MyStack() {
-        
+    Queue<Integer>helper = new LinkedList<>();
+    public MyStack(){
     }
     
     public void push(int x) {
         q.add(x);
         int n = q.size();
-        for(int i =0;i<n-1;i++){
+        for(int i=0;i<n-1;i++){
             q.add(q.remove());
         }
     }
