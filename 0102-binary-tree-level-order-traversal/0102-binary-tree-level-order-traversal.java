@@ -15,28 +15,24 @@
  */
 class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
-        List<List<Integer>> arr2 = new ArrayList<>();
-        if(root==null) return new ArrayList<>();
-        Level(root,arr2);
-        return arr2;
+       if(root==null) return new ArrayList<>();
+       List<List<Integer>>arr2 = new ArrayList<>();
+       Level(root,arr2);
+       return arr2;
     }
     public void Level(TreeNode root,List<List<Integer>>arr2){
-        Queue<TreeNode>q = new LinkedList<>();
+        Queue<TreeNode> q = new LinkedList<>();
         q.add(root);
-        while(q.size()>0){
-            ArrayList<Integer>arr = new ArrayList<>();
-            int n = q.size();
-            for(int i=0;i<n;i++){
-            TreeNode front = q.remove();
-            arr.add(front.val);
-            if(front.left!=null) q.add(front.left);
-            if(front.right!=null) q.add(front.right);
+        while(!q.isEmpty()){
+         ArrayList<Integer>arr =new ArrayList<>();
+            int size = q.size();
+            for(int i=0;i<size;i++){
+                TreeNode curr = q.poll();
+                arr.add(curr.val);
+                if(curr.left!=null) q.add(curr.left);
+                if(curr.right!=null) q.add(curr.right);
             }
-        arr2.add(arr);  
-        } 
-        // queue mein root element dalenge fr remove krke 
-        // uske child node hai woh dalenge 
-        // main arraylist mein store krte rhenge
+            arr2.add(arr);
+        }
     }
-    
 }
