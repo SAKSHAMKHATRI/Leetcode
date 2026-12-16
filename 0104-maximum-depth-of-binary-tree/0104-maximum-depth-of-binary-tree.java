@@ -15,10 +15,10 @@
  */
 class Solution {
     public int maxDepth(TreeNode root) {
-        if(root == null ) return 0;
-        int x = maxDepth(root.left);
-        int y = maxDepth(root.right);
-        int z = Math.max(x,y);
-        return 1+z;
+        if(root==null) return 0;
+        int size = maxDepth(root.left);
+        int size1= maxDepth(root.right);
+        int x = Math.max(size,size1);
+        return 1+x;
     }
 }
